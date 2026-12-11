@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const serviceLinks = [
   { href: "/services/local-moving", label: "Local Moving" },
@@ -27,9 +28,7 @@ export default function Footer() {
           {/* Brand column */}
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-3 mb-5">
-              <div className="w-9 h-9 bg-brand-red rounded-sm flex items-center justify-center flex-shrink-0">
-                <span className="text-white font-bold text-base" style={{ fontFamily: "serif" }}>PT</span>
-              </div>
+              <Image src="/logo.png" alt="Placid Transit logo" width={694} height={786} className="h-11 w-auto flex-shrink-0" />
               <div className="leading-tight">
                 <span className="block text-white font-semibold text-base" style={{ fontFamily: "'Playfair Display', serif" }}>Placid Transit</span>
                 <span className="block text-white/40 text-[0.62rem] tracking-widest uppercase">LLC</span>

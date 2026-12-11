@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 const navLinks = [
@@ -43,9 +44,7 @@ export default function Header() {
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 flex-shrink-0" onClick={() => setMenuOpen(false)}>
-          <div className="w-9 h-9 bg-brand-red rounded-sm flex items-center justify-center">
-            <span className="text-white font-bold text-base" style={{ fontFamily: "serif" }}>PT</span>
-          </div>
+          <Image src="/logo.png" alt="Placid Transit logo" width={694} height={786} priority className="h-11 w-auto" />
           <div className="leading-tight">
             <span className="block text-white font-semibold text-[1.05rem] tracking-wide" style={{ fontFamily: "'Playfair Display', serif" }}>
               Placid Transit
