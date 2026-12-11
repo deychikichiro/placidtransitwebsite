@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import { services } from "@/data/services";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export default function ServicesPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-brand-black pt-36 pb-20">
+      <section className="bg-brand-black pt-28 pb-14 md:pt-36 md:pb-20">
         <div className="max-w-5xl mx-auto px-6 text-center">
           <span className="inline-block text-xs font-bold tracking-widest uppercase text-brand-red mb-4">
             Our Services
@@ -23,16 +24,16 @@ export default function ServicesPage() {
           >
             Every Move, Every Need
           </h1>
-          <p className="text-white/55 text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="text-white/55 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
             From studio apartments to full office relocations, Placid Transit delivers the right service for every situation.
           </p>
         </div>
       </section>
 
       {/* Services detail list */}
-      <section className="py-20 bg-brand-beige-light">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="flex flex-col gap-6">
+      <section className="py-12 md:py-20 bg-brand-beige-light">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col gap-4 sm:gap-6">
             {services.map((service, i) => (
               <div
                 key={service.slug}
@@ -44,14 +45,20 @@ export default function ServicesPage() {
               >
                 {/* Left info */}
                 <div
-                  className={`md:col-span-1 p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r ${
+                  className={`md:col-span-1 p-6 sm:p-8 flex flex-col items-center md:items-start text-center md:text-left justify-between border-b md:border-b-0 md:border-r ${
                     i % 2 === 1
                       ? "border-white/8"
                       : "border-gray-100"
                   }`}
                 >
                   <div>
-                    <div className="text-4xl mb-4">{service.icon}</div>
+                    <div
+                      className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3 md:mb-4 mx-auto md:mx-0 ${
+                        i % 2 === 1 ? "bg-brand-red/15 text-brand-red-light" : "bg-brand-red/10 text-brand-red"
+                      }`}
+                    >
+                      <Icon name={service.icon} className="w-6 h-6" />
+                    </div>
                     <h2
                       className={`font-semibold text-2xl mb-2 ${i % 2 === 1 ? "text-white" : "text-brand-charcoal"}`}
                       style={{ fontFamily: "'Playfair Display', serif" }}
@@ -77,14 +84,14 @@ export default function ServicesPage() {
                 </div>
 
                 {/* Right features */}
-                <div className="md:col-span-2 p-8">
-                  <p className={`text-sm leading-relaxed mb-5 ${i % 2 === 1 ? "text-white/60" : "text-gray-500"}`}>
+                <div className="md:col-span-2 p-6 sm:p-8">
+                  <p className={`text-sm leading-relaxed mb-5 text-center md:text-left ${i % 2 === 1 ? "text-white/60" : "text-gray-500"}`}>
                     {service.description}
                   </p>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-fit sm:w-auto mx-auto sm:mx-0">
                     {service.features.map((f) => (
                       <li key={f} className={`flex items-center gap-2.5 text-sm ${i % 2 === 1 ? "text-white/70" : "text-gray-600"}`}>
-                        <span className="text-brand-red font-bold flex-shrink-0">✓</span>
+                        <Icon name="check" className="w-4 h-4 text-brand-red flex-shrink-0" strokeWidth={2.5} />
                         {f}
                       </li>
                     ))}
@@ -98,7 +105,7 @@ export default function ServicesPage() {
 
       {/* CTA */}
       <section
-        className="py-20"
+        className="py-16 md:py-20"
         style={{ background: "linear-gradient(135deg, #C41E3A 0%, #9B1830 100%)" }}
       >
         <div className="max-w-2xl mx-auto px-6 text-center">

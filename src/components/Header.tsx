@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import Icon from "@/components/Icon";
 import { usePathname } from "next/navigation";
 
 const navLinks = [
@@ -76,11 +77,12 @@ export default function Header() {
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-3 flex-shrink-0">
           <a
-            href="tel:6198150443"
+            href="tel:3127715837"
             style={{ color: '#ffffff' }}
-            className="text-sm font-semibold transition-colors border border-white/50 hover:border-white px-4 py-2 rounded"
+            className="inline-flex items-center gap-2 text-sm font-semibold transition-colors border border-white/50 hover:border-white px-4 py-2 rounded"
           >
-            ☎ (619) 815-0443
+            <Icon name="phone" className="w-4 h-4" />
+            (312) 771-5837
           </a>
           <Link
             href="/contact"
@@ -112,37 +114,44 @@ export default function Header() {
 
       {/* Mobile menu — outside header to avoid iOS backdrop-filter stacking context bug */}
       <div
-        className={`md:hidden fixed inset-0 top-[68px] bg-brand-black transition-transform duration-300 z-40 ${
+        className={`md:hidden fixed inset-0 top-[68px] bg-brand-black transition-transform duration-300 z-[45] ${
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <nav className="flex flex-col p-6 gap-2">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              style={{ color: '#ffffff' }}
-              className="text-lg font-semibold py-3 px-4 rounded hover:bg-white/8 transition-colors"
-            >
-              {link.label}
-            </Link>
-          ))}
-          <div className="pt-4 flex flex-col gap-3">
-            <a
-              href="tel:6198150443"
-              style={{ color: '#ffffff' }}
-              className="text-center border border-white/50 py-3 rounded font-semibold"
-            >
-              ☎ (619) 815-0443
-            </a>
+        <nav className="flex flex-col px-6 pt-2 pb-6">
+          {navLinks.map((link) => {
+            const active = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                style={{ color: active ? "#E8294A" : "#ffffff", fontFamily: "'Playfair Display', serif" }}
+                className="flex items-center justify-between text-2xl py-4 border-b border-white/10"
+              >
+                {link.label}
+                <Icon name="chevronRight" className="w-5 h-5 opacity-40" />
+              </Link>
+            );
+          })}
+          <div className="pt-8 flex flex-col gap-3">
             <Link
               href="/contact"
               onClick={() => setMenuOpen(false)}
-              className="text-center bg-brand-red text-white py-3 rounded font-semibold"
+              className="flex items-center justify-center gap-2 bg-brand-red text-white py-3.5 rounded-lg font-semibold"
             >
               Get a Free Quote
+              <Icon name="arrowRight" className="w-4 h-4" strokeWidth={2} />
             </Link>
+            <a
+              href="tel:3127715837"
+              style={{ color: '#ffffff' }}
+              className="flex items-center justify-center gap-2 border border-white/30 py-3.5 rounded-lg font-semibold"
+            >
+              <Icon name="phone" className="w-4 h-4" />
+              (312) 771-5837
+            </a>
+            <p className="text-center text-white/40 text-xs mt-2">Available 7 days a week · Chicagoland</p>
           </div>
         </nav>
       </div>

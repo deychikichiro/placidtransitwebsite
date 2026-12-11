@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import Icon from "@/components/Icon";
 
 const serviceLinks = [
   { href: "/services/local-moving", label: "Local Moving" },
@@ -23,22 +24,23 @@ export default function Footer() {
   return (
     <footer className="bg-brand-black text-white">
       <div className="max-w-6xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 text-center md:text-left">
 
           {/* Brand column */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-3 mb-5">
+          <div className="col-span-2 lg:col-span-1">
+            <Link href="/" className="flex items-center justify-center md:justify-start gap-3 mb-5">
               <Image src="/logo.png" alt="Placid Transit logo" width={694} height={786} className="h-11 w-auto flex-shrink-0" />
               <div className="leading-tight">
                 <span className="block text-white font-semibold text-base" style={{ fontFamily: "'Playfair Display', serif" }}>Placid Transit</span>
                 <span className="block text-white/40 text-[0.62rem] tracking-widest uppercase">LLC</span>
               </div>
             </Link>
-            <p className="text-white/50 text-sm leading-relaxed mb-5">
+            <p className="text-white/50 text-sm leading-relaxed mb-5 max-w-sm mx-auto md:mx-0">
               Professional moving services across Chicago, IL and surrounding areas. Trusted, careful, and always on time.
             </p>
-            <a href="tel:6198150443" className="text-brand-beige font-semibold text-sm hover:text-white transition-colors">
-              ☎ (619) 815-0443
+            <a href="tel:3127715837" className="inline-flex items-center gap-2 text-brand-beige font-semibold text-sm hover:text-white transition-colors">
+              <Icon name="phone" className="w-4 h-4" />
+              (312) 771-5837
             </a>
             <p className="text-white/40 text-xs mt-1">Available 7 days a week</p>
           </div>
@@ -72,15 +74,12 @@ export default function Footer() {
           </div>
 
           {/* Areas & Contact */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h4 className="text-white font-semibold text-xs tracking-widest uppercase mb-5">Service Areas</h4>
-            <div className="flex flex-wrap gap-2 mb-6">
-              {["Chicago, IL", "Schaumburg", "Naperville", "Evanston", "Oak Park", "Palatine", "Indiana border", "Wisconsin border"].map((area) => (
-                <span key={area} className="text-xs text-white/50 border border-white/10 px-2.5 py-1 rounded-full">
-                  {area}
-                </span>
-              ))}
-            </div>
+            <p className="text-white/50 text-sm leading-relaxed mb-6 max-w-xs mx-auto md:mx-0">
+              Chicago, Schaumburg, Naperville, Evanston, Oak Park and Palatine
+              <span className="block mt-1 text-white/40">+ Indiana &amp; Wisconsin border areas</span>
+            </p>
             <Link
               href="/contact"
               className="inline-block bg-brand-red hover:bg-brand-red-dark text-white text-sm font-semibold px-5 py-2.5 rounded transition-colors"

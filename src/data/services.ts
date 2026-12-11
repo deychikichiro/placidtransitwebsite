@@ -15,7 +15,7 @@ export const services: Service[] = [
     slug: "local-moving",
     title: "Local Moving",
     shortTitle: "Local Moving",
-    icon: "🏠",
+    icon: "home",
     tagline: "Seamless moves across Chicago and suburbs.",
     description:
       "Whether you're moving a studio apartment or a 5-bedroom house across town, Placid Transit handles every detail — furniture protection, careful loading, and safe delivery.",
@@ -38,7 +38,7 @@ export const services: Service[] = [
     slug: "regional-moving",
     title: "Regional Moving",
     shortTitle: "Regional",
-    icon: "🚛",
+    icon: "truck",
     tagline: "Chicago suburbs, Indiana & Wisconsin borders.",
     description:
       "Moving to the suburbs or across state lines into Indiana or Wisconsin? We cover the full Chicagoland region and border areas with the same care as a local move.",
@@ -61,7 +61,7 @@ export const services: Service[] = [
     slug: "commercial-moving",
     title: "Commercial Moving",
     shortTitle: "Commercial",
-    icon: "🏢",
+    icon: "building",
     tagline: "Minimize downtime. Maximize efficiency.",
     description:
       "Office relocations, retail moves, warehouse transfers — we plan and execute commercial moves that minimize disruption and get your business back up and running fast.",
@@ -84,7 +84,7 @@ export const services: Service[] = [
     slug: "specialty-moving",
     title: "Specialty Moving",
     shortTitle: "Specialty",
-    icon: "🎹",
+    icon: "piano",
     tagline: "We move what others won't touch.",
     description:
       "Pianos, pool tables, safes, fine art, antiques — some items demand specialized knowledge and equipment. Our specialty team has both.",
@@ -107,7 +107,7 @@ export const services: Service[] = [
     slug: "packing-unpacking",
     title: "Packing & Unpacking",
     shortTitle: "Packing",
-    icon: "📦",
+    icon: "package",
     tagline: "Packed right. Delivered safe.",
     description:
       "Let our team handle the most time-consuming part of moving. Professional packing protects your belongings and saves you hours of stress.",
@@ -130,7 +130,7 @@ export const services: Service[] = [
     slug: "demolition-junk-removal",
     title: "Demolition & Junk Removal",
     shortTitle: "Junk Removal",
-    icon: "🗑️",
+    icon: "trash",
     tagline: "Clear it out. Clean slate guaranteed.",
     description:
       "From old furniture and appliances to light demo work, Placid Transit removes the unwanted so you can move forward with a clean space.",
@@ -153,7 +153,7 @@ export const services: Service[] = [
     slug: "handyman-services",
     title: "Handyman Services",
     shortTitle: "Handyman",
-    icon: "🔧",
+    icon: "wrench",
     tagline: "Settle in from day one. On us.",
     description:
       "TV mounting, furniture assembly, picture hanging — included free with your move. No extra charge, no scheduling hassle.",

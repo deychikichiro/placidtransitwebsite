@@ -10,7 +10,7 @@ export default function PrivacyPage() {
 
   return (
     <>
-      <section className="bg-brand-black pt-36 pb-16">
+      <section className="bg-brand-black pt-28 pb-12 md:pt-36 md:pb-16">
         <div className="max-w-3xl mx-auto px-6">
           <h1
             className="text-white mb-3"
@@ -140,8 +140,8 @@ export default function PrivacyPage() {
                   <p>Chicago, IL</p>
                   <p>
                     Phone:{" "}
-                    <a href="tel:6198150443" className="text-brand-red hover:underline">
-                      (619) 815-0443
+                    <a href="tel:3127715837" className="text-brand-red hover:underline">
+                      (312) 771-5837
                     </a>
                   </p>
                   <p>

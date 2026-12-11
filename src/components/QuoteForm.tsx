@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Icon from "@/components/Icon";
 
 type OptionCard = { label: string; icon: string; value: string };
 
@@ -21,12 +22,12 @@ const steps: Step[] = [
     question: "What type of move do you need?",
     hint: "Select the one that best describes your situation.",
     options: [
-      { label: "Local Move", icon: "🏠", value: "Local Move" },
-      { label: "Regional Move", icon: "🚛", value: "Regional Move" },
-      { label: "Commercial", icon: "🏢", value: "Commercial Move" },
-      { label: "Specialty Item", icon: "🎹", value: "Specialty Move" },
-      { label: "Junk Removal", icon: "🗑️", value: "Junk Removal" },
-      { label: "Packing Only", icon: "📦", value: "Packing & Unpacking" },
+      { label: "Local Move", icon: "home", value: "Local Move" },
+      { label: "Regional Move", icon: "truck", value: "Regional Move" },
+      { label: "Commercial", icon: "building", value: "Commercial Move" },
+      { label: "Specialty Item", icon: "piano", value: "Specialty Move" },
+      { label: "Junk Removal", icon: "trash", value: "Junk Removal" },
+      { label: "Packing Only", icon: "package", value: "Packing & Unpacking" },
     ],
   },
   {
@@ -56,12 +57,12 @@ const steps: Step[] = [
     question: "How big is your current space?",
     hint: "This helps us estimate the crew size and truck needed.",
     options: [
-      { label: "Studio", icon: "🛏️", value: "Studio" },
-      { label: "1 Bedroom", icon: "🛏️", value: "1 Bedroom" },
-      { label: "2 Bedrooms", icon: "🛏️🛏️", value: "2 Bedrooms" },
-      { label: "3 Bedrooms", icon: "🏡", value: "3 Bedrooms" },
-      { label: "4+ Bedrooms", icon: "🏠", value: "4+ Bedrooms" },
-      { label: "Office / Commercial", icon: "🏢", value: "Office/Commercial" },
+      { label: "Studio", icon: "bed", value: "Studio" },
+      { label: "1 Bedroom", icon: "bed", value: "1 Bedroom" },
+      { label: "2 Bedrooms", icon: "bed", value: "2 Bedrooms" },
+      { label: "3 Bedrooms", icon: "home", value: "3 Bedrooms" },
+      { label: "4+ Bedrooms", icon: "home", value: "4+ Bedrooms" },
+      { label: "Office / Commercial", icon: "building", value: "Office/Commercial" },
     ],
   },
   {
@@ -70,11 +71,11 @@ const steps: Step[] = [
     question: "Any special items?",
     hint: "Select all that apply — these may require extra equipment.",
     options: [
-      { label: "Piano", icon: "🎹", value: "Piano" },
-      { label: "Pool Table", icon: "🎱", value: "Pool Table" },
-      { label: "Safe / Vault", icon: "🔒", value: "Safe" },
-      { label: "Fine Art", icon: "🖼️", value: "Fine Art" },
-      { label: "None", icon: "✅", value: "None" },
+      { label: "Piano", icon: "piano", value: "Piano" },
+      { label: "Pool Table", icon: "ball", value: "Pool Table" },
+      { label: "Safe / Vault", icon: "lock", value: "Safe" },
+      { label: "Fine Art", icon: "image", value: "Fine Art" },
+      { label: "None", icon: "ban", value: "None" },
     ],
   },
   {
@@ -83,9 +84,9 @@ const steps: Step[] = [
     question: "Do you need packing services?",
     hint: "We can pack everything, just fragile items, or nothing — your choice.",
     options: [
-      { label: "Yes, pack everything", icon: "📦", value: "Full Packing" },
-      { label: "Just fragile items", icon: "🫙", value: "Fragile Packing" },
-      { label: "No, I'll pack myself", icon: "💪", value: "No Packing" },
+      { label: "Yes, pack everything", icon: "package", value: "Full Packing" },
+      { label: "Just fragile items", icon: "glass", value: "Fragile Packing" },
+      { label: "No, I'll pack myself", icon: "user", value: "No Packing" },
     ],
   },
   {
@@ -126,6 +127,11 @@ export default function QuoteForm() {
   const progress = ((currentStep) / steps.length) * 100;
   const currentValue = answers[step.id];
   const isAddressStep = ADDRESS_STEPS.includes(step.id);
+
+  // Each new question starts at the top of the screen on phones
+  useEffect(() => {
+    if (currentStep > 0 && window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [currentStep]);
 
   const fetchPredictions = useCallback(async (input: string) => {
     if (input.length < 2) { setPredictions([]); return; }
@@ -201,7 +207,9 @@ export default function QuoteForm() {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-6">
         <div className="text-center max-w-md">
-          <div className="text-6xl mb-6">✅</div>
+          <div className="w-16 h-16 rounded-full bg-brand-red/10 text-brand-red flex items-center justify-center mx-auto mb-6">
+            <Icon name="check" className="w-8 h-8" strokeWidth={2.5} />
+          </div>
           <h2
             className="text-brand-charcoal text-3xl mb-4"
             style={{ fontFamily: "'Playfair Display', serif" }}
@@ -213,8 +221,8 @@ export default function QuoteForm() {
           </p>
           <p className="text-gray-400 text-sm mb-8">
             In the meantime, feel free to call us directly at{" "}
-            <a href="tel:6198150443" className="text-brand-red font-semibold">
-              (619) 815-0443
+            <a href="tel:3127715837" className="text-brand-red font-semibold">
+              (312) 771-5837
             </a>
           </p>
           <a
@@ -239,14 +247,14 @@ export default function QuoteForm() {
         </div>
 
         {/* Step counter */}
-        <div className="px-6 pt-4 text-center">
+        <div className="px-6 pt-3 sm:pt-4 text-center">
           <span className="text-xs text-gray-400 font-medium tracking-wide">
             {currentStep + 1} of {steps.length}
           </span>
         </div>
 
         {/* Question area */}
-        <div className="flex flex-col items-center px-6 pt-6 pb-10">
+        <div className="flex flex-col items-center px-5 sm:px-6 pt-3 sm:pt-6 pb-6 sm:pb-10">
           <div className="w-full max-w-xl">
             {/* Question */}
             <h2
@@ -256,24 +264,24 @@ export default function QuoteForm() {
               {step.question}
             </h2>
             {step.hint && (
-              <p className="text-gray-400 text-sm text-center mb-8">{step.hint}</p>
+              <p className="text-gray-400 text-sm text-center mb-4 sm:mb-8">{step.hint}</p>
             )}
-            {!step.hint && <div className="mb-8" />}
+            {!step.hint && <div className="mb-4 sm:mb-8" />}
 
             {/* Choices */}
             {step.type === "choice" && step.options && (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                 {step.options.map((opt) => (
                   <button
                     key={opt.value}
                     onClick={() => handleChoice(opt.value)}
-                    className={`flex flex-col items-center gap-2 p-5 rounded-xl border-2 font-medium text-sm transition-all ${
+                    className={`flex sm:flex-col items-center justify-center gap-2 px-3 py-4 sm:p-5 rounded-xl border-2 font-medium text-sm text-left sm:text-center transition-all ${
                       currentValue === opt.value
                         ? "border-brand-red bg-brand-red/5 text-brand-red"
                         : "border-gray-200 hover:border-brand-red/40 text-brand-charcoal hover:bg-gray-50"
                     }`}
                   >
-                    <span className="text-2xl">{opt.icon}</span>
+                    <Icon name={opt.icon} className="w-5 h-5 sm:w-7 sm:h-7 text-brand-red flex-shrink-0" />
                     <span>{opt.label}</span>
                   </button>
                 ))}
@@ -283,20 +291,20 @@ export default function QuoteForm() {
             {/* Multi-choices */}
             {step.type === "multichoice" && step.options && (
               <div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-6">
                   {step.options.map((opt) => {
                     const selected = ((currentValue as string[]) || []).includes(opt.value);
                     return (
                       <button
                         key={opt.value}
                         onClick={() => handleMultiChoice(opt.value)}
-                        className={`flex flex-col items-center gap-2 p-5 rounded-xl border-2 font-medium text-sm transition-all ${
+                        className={`flex sm:flex-col items-center justify-center gap-2 px-3 py-4 sm:p-5 rounded-xl border-2 font-medium text-sm text-left sm:text-center transition-all ${
                           selected
                             ? "border-brand-red bg-brand-red/5 text-brand-red"
                             : "border-gray-200 hover:border-brand-red/40 text-brand-charcoal hover:bg-gray-50"
                         }`}
                       >
-                        <span className="text-2xl">{opt.icon}</span>
+                        <Icon name={opt.icon} className="w-5 h-5 sm:w-7 sm:h-7 text-brand-red flex-shrink-0" />
                         <span>{opt.label}</span>
                       </button>
                     );

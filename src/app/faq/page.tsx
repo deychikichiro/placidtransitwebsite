@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Icon from "@/components/Icon";
 import Link from "next/link";
 import FAQAccordion from "@/components/FAQAccordion";
 
@@ -75,7 +76,7 @@ export default function FAQPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-brand-black pt-36 pb-20">
+      <section className="bg-brand-black pt-28 pb-14 md:pt-36 md:pb-20">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <span className="inline-block text-xs font-bold tracking-widest uppercase text-brand-red mb-4">
             FAQ
@@ -113,10 +114,11 @@ export default function FAQPage() {
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
             <a
-              href="tel:6198150443"
-              className="border border-brand-charcoal/25 hover:border-brand-red text-brand-charcoal hover:text-brand-red font-medium px-6 py-3 rounded text-sm transition-colors"
+              href="tel:3127715837"
+              className="inline-flex items-center gap-2 border border-brand-charcoal/25 hover:border-brand-red text-brand-charcoal hover:text-brand-red font-medium px-6 py-3 rounded text-sm transition-colors"
             >
-              ☎ Call Us
+              <Icon name="phone" className="w-4 h-4" />
+              Call Us
             </a>
             <Link
               href="/contact"

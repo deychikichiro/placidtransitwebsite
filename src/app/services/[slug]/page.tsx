@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import { notFound } from "next/navigation";
 import { services, getService } from "@/data/services";
 
@@ -35,7 +36,7 @@ export default async function ServiceDetailPage({
   return (
     <>
       {/* Hero */}
-      <section className="bg-brand-black pt-36 pb-20">
+      <section className="bg-brand-black pt-28 pb-14 md:pt-36 md:pb-20">
         <div className="max-w-5xl mx-auto px-6">
           <Link
             href="/services"
@@ -45,7 +46,9 @@ export default async function ServiceDetailPage({
           </Link>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="text-5xl mb-5">{service.icon}</div>
+              <div className="w-14 h-14 rounded-2xl bg-brand-red/15 text-brand-red-light flex items-center justify-center mb-5">
+                <Icon name={service.icon} className="w-7 h-7" />
+              </div>
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-xs font-bold tracking-widest uppercase text-brand-red">
                   Service
@@ -95,7 +98,9 @@ export default async function ServiceDetailPage({
             <ul className="space-y-3">
               {service.features.map((f) => (
                 <li key={f} className="flex items-start gap-3">
-                  <span className="text-brand-red font-bold text-base mt-0.5 flex-shrink-0">✓</span>
+                  <span className="w-5 h-5 rounded-full bg-brand-red/10 text-brand-red flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Icon name="check" className="w-3 h-3" strokeWidth={3} />
+                  </span>
                   <span className="text-gray-700 text-sm leading-relaxed">{f}</span>
                 </li>
               ))}
@@ -130,21 +135,26 @@ export default async function ServiceDetailPage({
           >
             Other Services
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5">
             {otherServices.map((s) => (
               <Link
                 key={s.slug}
                 href={`/services/${s.slug}`}
-                className="group border border-gray-100 hover:border-brand-red/30 rounded-xl p-6 transition-colors"
+                className="group flex sm:block items-center gap-4 border border-gray-100 hover:border-brand-red/30 rounded-xl p-4 sm:p-6 transition-colors"
               >
-                <div className="text-3xl mb-3">{s.icon}</div>
-                <h3
-                  className="text-brand-charcoal font-semibold mb-1.5 group-hover:text-brand-red transition-colors"
-                  style={{ fontFamily: "'Playfair Display', serif" }}
-                >
-                  {s.shortTitle}
-                </h3>
-                <p className="text-gray-400 text-xs leading-relaxed">{s.tagline}</p>
+                <div className="w-11 h-11 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center flex-shrink-0 sm:mb-3">
+                  <Icon name={s.icon} className="w-5 h-5" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3
+                    className="text-brand-charcoal font-semibold mb-0.5 sm:mb-1.5 group-hover:text-brand-red transition-colors"
+                    style={{ fontFamily: "'Playfair Display', serif" }}
+                  >
+                    {s.shortTitle}
+                  </h3>
+                  <p className="text-gray-400 text-xs leading-relaxed">{s.tagline}</p>
+                </div>
+                <Icon name="chevronRight" className="w-4 h-4 text-gray-300 sm:hidden" />
               </Link>
             ))}
           </div>

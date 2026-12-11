@@ -11,21 +11,24 @@
   --color-brand-beige-light: #FAF6F0;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
 
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  color: #1a1a1a;
-  background: #fff;
-  -webkit-font-smoothing: antialiased;
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #1a1a1a;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Playfair Display', Georgia, serif;
+    line-height: 1.18;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
 }
 
-h1, h2, h3, h4, h5 {
-  font-family: 'Playfair Display', Georgia, serif;
-  line-height: 1.18;
-}
-
-a { text-decoration: none; color: inherit; }
-img { max-width: 100%; display: block; }
 .font-heading { font-family: 'Playfair Display', Georgia, serif; }
