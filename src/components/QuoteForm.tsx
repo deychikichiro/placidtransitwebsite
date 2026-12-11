@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 type OptionCard = { label: string; icon: string; value: string };
 
@@ -109,16 +109,31 @@ const steps: Step[] = [
   },
 ];
 
+const ADDRESS_STEPS = ["from", "to"];
+
+type Prediction = { description: string; place_id: string };
+
 export default function QuoteForm() {
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string | string[]>>({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [predictions, setPredictions] = useState<Prediction[]>([]);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const step = steps[currentStep];
   const progress = ((currentStep) / steps.length) * 100;
-
   const currentValue = answers[step.id];
+  const isAddressStep = ADDRESS_STEPS.includes(step.id);
+
+  const fetchPredictions = useCallback(async (input: string) => {
+    if (input.length < 2) { setPredictions([]); return; }
+    const res = await fetch(`/api/places?input=${encodeURIComponent(input)}`);
+    const data = await res.json();
+    setPredictions(data.predictions ?? []);
+    setShowDropdown(true);
+  }, []);
 
   const handleChoice = (value: string) => {
     setAnswers((prev) => ({ ...prev, [step.id]: value }));
@@ -139,6 +154,16 @@ export default function QuoteForm() {
 
   const handleText = (value: string) => {
     setAnswers((prev) => ({ ...prev, [step.id]: value }));
+    if (isAddressStep) {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+      debounceRef.current = setTimeout(() => fetchPredictions(value), 300);
+    }
+  };
+
+  const selectPrediction = (description: string) => {
+    setAnswers((prev) => ({ ...prev, [step.id]: description }));
+    setPredictions([]);
+    setShowDropdown(false);
   };
 
   const goNext = () => {
@@ -204,136 +229,153 @@ export default function QuoteForm() {
   }
 
   return (
-    <div className="min-h-[80vh] flex flex-col">
-      {/* Progress bar */}
-      <div className="w-full h-1 bg-gray-200">
-        <div
-          className="h-full bg-brand-red transition-all duration-500"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
-
-      {/* Step counter */}
-      <div className="px-6 pt-4 text-center">
-        <span className="text-xs text-gray-400 font-medium tracking-wide">
-          {currentStep + 1} of {steps.length}
-        </span>
-      </div>
-
-      {/* Question area */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-10">
-        <div className="w-full max-w-xl">
-          {/* Question */}
-          <h2
-            className="text-brand-charcoal text-2xl sm:text-3xl mb-2 text-center"
-            style={{ fontFamily: "'Playfair Display', serif", lineHeight: "1.25" }}
-          >
-            {step.question}
-          </h2>
-          {step.hint && (
-            <p className="text-gray-400 text-sm text-center mb-8">{step.hint}</p>
-          )}
-          {!step.hint && <div className="mb-8" />}
-
-          {/* Choices */}
-          {step.type === "choice" && step.options && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {step.options.map((opt) => (
-                <button
-                  key={opt.value}
-                  onClick={() => handleChoice(opt.value)}
-                  className={`flex flex-col items-center gap-2 p-5 rounded-xl border-2 font-medium text-sm transition-all ${
-                    currentValue === opt.value
-                      ? "border-brand-red bg-brand-red/5 text-brand-red"
-                      : "border-gray-200 hover:border-brand-red/40 text-brand-charcoal hover:bg-gray-50"
-                  }`}
-                >
-                  <span className="text-2xl">{opt.icon}</span>
-                  <span>{opt.label}</span>
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Multi-choices */}
-          {step.type === "multichoice" && step.options && (
-            <div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
-                {step.options.map((opt) => {
-                  const selected = ((currentValue as string[]) || []).includes(opt.value);
-                  return (
-                    <button
-                      key={opt.value}
-                      onClick={() => handleMultiChoice(opt.value)}
-                      className={`flex flex-col items-center gap-2 p-5 rounded-xl border-2 font-medium text-sm transition-all ${
-                        selected
-                          ? "border-brand-red bg-brand-red/5 text-brand-red"
-                          : "border-gray-200 hover:border-brand-red/40 text-brand-charcoal hover:bg-gray-50"
-                      }`}
-                    >
-                      <span className="text-2xl">{opt.icon}</span>
-                      <span>{opt.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="flex justify-center">
-                <button
-                  onClick={goNext}
-                  disabled={!canAdvance()}
-                  className="bg-brand-red disabled:opacity-40 hover:bg-brand-red-dark text-white font-semibold px-10 py-3.5 rounded text-base transition-colors"
-                >
-                  Continue →
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Text / email / tel / date inputs */}
-          {["text", "tel", "email", "date"].includes(step.type) && (
-            <div className="flex flex-col gap-5">
-              <input
-                type={step.type}
-                value={(currentValue as string) || ""}
-                onChange={(e) => handleText(e.target.value)}
-                placeholder={step.placeholder}
-                onKeyDown={(e) => e.key === "Enter" && canAdvance() && goNext()}
-                className="w-full border-0 border-b-2 border-gray-300 focus:border-brand-red text-brand-charcoal text-xl py-3 bg-transparent outline-none transition-colors placeholder:text-gray-300"
-                style={{ fontFamily: "'Playfair Display', serif" }}
-                autoFocus
-              />
-              <div className="flex justify-center">
-                <button
-                  onClick={goNext}
-                  disabled={!canAdvance()}
-                  className="bg-brand-red disabled:opacity-40 hover:bg-brand-red-dark text-white font-semibold px-10 py-3.5 rounded text-base transition-colors"
-                >
-                  {currentStep === steps.length - 1
-                    ? submitting
-                      ? "Sending…"
-                      : "Submit Request →"
-                    : "Continue →"}
-                </button>
-              </div>
-              <p className="text-center text-gray-400 text-xs">
-                Press <kbd className="border border-gray-300 px-1.5 py-0.5 rounded text-xs">Enter</kbd> to continue
-              </p>
-            </div>
-          )}
+    <div className="flex flex-col">
+        {/* Progress bar */}
+        <div className="w-full h-1 bg-gray-200">
+          <div
+            className="h-full bg-brand-red transition-all duration-500"
+            style={{ width: `${progress}%` }}
+          />
         </div>
-      </div>
 
-      {/* Back button */}
-      {currentStep > 0 && (
-        <div className="text-center pb-8">
-          <button
-            onClick={goBack}
-            className="text-gray-400 hover:text-gray-600 text-sm transition-colors"
-          >
-            ← Back
-          </button>
+        {/* Step counter */}
+        <div className="px-6 pt-4 text-center">
+          <span className="text-xs text-gray-400 font-medium tracking-wide">
+            {currentStep + 1} of {steps.length}
+          </span>
         </div>
-      )}
-    </div>
+
+        {/* Question area */}
+        <div className="flex flex-col items-center px-6 pt-6 pb-10">
+          <div className="w-full max-w-xl">
+            {/* Question */}
+            <h2
+              className="text-brand-charcoal text-2xl sm:text-3xl mb-2 text-center"
+              style={{ fontFamily: "'Playfair Display', serif", lineHeight: "1.25" }}
+            >
+              {step.question}
+            </h2>
+            {step.hint && (
+              <p className="text-gray-400 text-sm text-center mb-8">{step.hint}</p>
+            )}
+            {!step.hint && <div className="mb-8" />}
+
+            {/* Choices */}
+            {step.type === "choice" && step.options && (
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {step.options.map((opt) => (
+                  <button
+                    key={opt.value}
+                    onClick={() => handleChoice(opt.value)}
+                    className={`flex flex-col items-center gap-2 p-5 rounded-xl border-2 font-medium text-sm transition-all ${
+                      currentValue === opt.value
+                        ? "border-brand-red bg-brand-red/5 text-brand-red"
+                        : "border-gray-200 hover:border-brand-red/40 text-brand-charcoal hover:bg-gray-50"
+                    }`}
+                  >
+                    <span className="text-2xl">{opt.icon}</span>
+                    <span>{opt.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Multi-choices */}
+            {step.type === "multichoice" && step.options && (
+              <div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+                  {step.options.map((opt) => {
+                    const selected = ((currentValue as string[]) || []).includes(opt.value);
+                    return (
+                      <button
+                        key={opt.value}
+                        onClick={() => handleMultiChoice(opt.value)}
+                        className={`flex flex-col items-center gap-2 p-5 rounded-xl border-2 font-medium text-sm transition-all ${
+                          selected
+                            ? "border-brand-red bg-brand-red/5 text-brand-red"
+                            : "border-gray-200 hover:border-brand-red/40 text-brand-charcoal hover:bg-gray-50"
+                        }`}
+                      >
+                        <span className="text-2xl">{opt.icon}</span>
+                        <span>{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="flex justify-center">
+                  <button
+                    onClick={goNext}
+                    disabled={!canAdvance()}
+                    className="bg-brand-red disabled:opacity-40 hover:bg-brand-red-dark text-white font-semibold px-10 py-3.5 rounded text-base transition-colors"
+                  >
+                    Continue →
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Text / email / tel / date inputs */}
+            {["text", "tel", "email", "date"].includes(step.type) && (
+              <div className="flex flex-col gap-5">
+                <div className="relative">
+                  <input
+                    type={step.type}
+                    value={(currentValue as string) || ""}
+                    onChange={(e) => handleText(e.target.value)}
+                    onBlur={() => setTimeout(() => setShowDropdown(false), 150)}
+                    placeholder={step.placeholder}
+                    onKeyDown={(e) => e.key === "Enter" && canAdvance() && goNext()}
+                    className="w-full border-0 border-b-2 border-gray-300 focus:border-brand-red text-brand-charcoal text-xl py-3 bg-transparent outline-none transition-colors placeholder:text-gray-300"
+                    style={{ fontFamily: "'Playfair Display', serif" }}
+                    autoFocus
+                    autoComplete="off"
+                  />
+                  {isAddressStep && showDropdown && predictions.length > 0 && (
+                    <ul className="absolute z-50 top-full left-0 right-0 bg-white border border-gray-200 rounded-lg shadow-lg mt-1 overflow-hidden">
+                      {predictions.map((p) => (
+                        <li
+                          key={p.place_id}
+                          onMouseDown={() => selectPrediction(p.description)}
+                          className="px-4 py-3 text-sm text-brand-charcoal hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-0"
+                        >
+                          {p.description}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+                <div className="flex justify-center">
+                  <button
+                    onClick={goNext}
+                    disabled={!canAdvance()}
+                    className="bg-brand-red disabled:opacity-40 hover:bg-brand-red-dark text-white font-semibold px-10 py-3.5 rounded text-base transition-colors"
+                  >
+                    {currentStep === steps.length - 1
+                      ? submitting
+                        ? "Sending…"
+                        : "Submit Request →"
+                      : "Continue →"}
+                  </button>
+                </div>
+                <p className="text-center text-gray-400 text-xs">
+                  Press <kbd className="border border-gray-300 px-1.5 py-0.5 rounded text-xs">Enter</kbd> to continue
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Back button */}
+        {currentStep > 0 && (
+          <div className="text-center pb-8">
+            <button
+              onClick={goBack}
+              className="text-gray-400 hover:text-gray-600 text-sm transition-colors"
+            >
+              ← Back
+            </button>
+          </div>
+        )}
+      </div>
   );
 }

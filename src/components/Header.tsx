@@ -32,10 +32,11 @@ export default function Header() {
   const navBg = isHome
     ? scrolled
       ? "bg-brand-black/95 backdrop-blur-md shadow-lg shadow-black/30"
-      : "bg-transparent"
+      : "bg-black/50 backdrop-blur-sm"
     : "bg-brand-black";
 
   return (
+    <>
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navBg}`}
     >
@@ -49,7 +50,6 @@ export default function Header() {
             <span className="block text-white font-semibold text-[1.05rem] tracking-wide" style={{ fontFamily: "'Playfair Display', serif" }}>
               Placid Transit
             </span>
-            <span className="block text-white/50 text-[0.65rem] tracking-widest uppercase">LLC</span>
           </div>
         </Link>
 
@@ -61,10 +61,11 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
+                style={{ color: '#ffffff' }}
+                className={`px-4 py-2 rounded text-sm font-semibold transition-colors ${
                   active
-                    ? "text-white bg-white/10"
-                    : "text-white/75 hover:text-white hover:bg-white/8"
+                    ? "bg-white/10"
+                    : "opacity-80 hover:opacity-100 hover:bg-white/10"
                 }`}
               >
                 {link.label}
@@ -77,7 +78,8 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-3 flex-shrink-0">
           <a
             href="tel:6198150443"
-            className="text-sm font-medium text-white/80 hover:text-white transition-colors border border-white/25 hover:border-white/50 px-4 py-2 rounded"
+            style={{ color: '#ffffff' }}
+            className="text-sm font-semibold transition-colors border border-white/50 hover:border-white px-4 py-2 rounded"
           >
             ☎ (619) 815-0443
           </a>
@@ -107,7 +109,9 @@ export default function Header() {
         </button>
       </div>
 
-      {/* Mobile menu */}
+    </header>
+
+      {/* Mobile menu — outside header to avoid iOS backdrop-filter stacking context bug */}
       <div
         className={`md:hidden fixed inset-0 top-[68px] bg-brand-black transition-transform duration-300 z-40 ${
           menuOpen ? "translate-x-0" : "translate-x-full"
@@ -119,7 +123,8 @@ export default function Header() {
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="text-white text-lg font-medium py-3 px-4 rounded hover:bg-white/8 transition-colors"
+              style={{ color: '#ffffff' }}
+              className="text-lg font-semibold py-3 px-4 rounded hover:bg-white/8 transition-colors"
             >
               {link.label}
             </Link>
@@ -127,7 +132,8 @@ export default function Header() {
           <div className="pt-4 flex flex-col gap-3">
             <a
               href="tel:6198150443"
-              className="text-center border border-white/25 text-white py-3 rounded font-medium"
+              style={{ color: '#ffffff' }}
+              className="text-center border border-white/50 py-3 rounded font-semibold"
             >
               ☎ (619) 815-0443
             </a>
@@ -141,6 +147,6 @@ export default function Header() {
           </div>
         </nav>
       </div>
-    </header>
+    </>
   );
 }

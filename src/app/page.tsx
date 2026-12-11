@@ -81,8 +81,8 @@ export default function HomePage() {
           }}
         />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6 pt-28 pb-16">
-          <div className="max-w-3xl">
+        <div className="relative z-10 max-w-6xl mx-auto px-6 pt-28 pb-16 text-center">
+          <div className="max-w-3xl mx-auto">
             {/* Badge */}
             <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-brand-beige/70 border border-brand-beige/20 px-4 py-2 rounded-full mb-8">
               📍 Serving Chicago, IL · Indiana & Wisconsin Borders
@@ -106,7 +106,7 @@ export default function HomePage() {
               services included.
             </p>
 
-            <div className="flex flex-wrap gap-4 mb-14">
+            <div className="flex flex-wrap gap-4 mb-14 justify-center">
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-dark text-white font-semibold px-7 py-3.5 rounded text-base transition-colors"
@@ -115,14 +115,15 @@ export default function HomePage() {
               </Link>
               <a
                 href="tel:6198150443"
-                className="inline-flex items-center gap-2 border border-white/30 hover:border-white/60 text-white font-medium px-7 py-3.5 rounded text-base transition-colors"
+                style={{ color: '#ffffff' }}
+                className="inline-flex items-center gap-2 border border-white/60 hover:border-white font-semibold px-7 py-3.5 rounded text-base transition-colors"
               >
                 ☎ (619) 815-0443
               </a>
             </div>
 
             {/* Service checkmarks */}
-            <div className="flex flex-wrap gap-x-8 gap-y-2">
+            <div className="flex flex-wrap gap-x-8 gap-y-2 justify-center">
               {[
                 "✓ Local Moving",
                 "✓ Commercial Moving",

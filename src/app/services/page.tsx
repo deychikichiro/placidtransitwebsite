@@ -69,7 +69,8 @@ export default function ServicesPage() {
                   </div>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-brand-red hover:text-brand-red-light text-sm font-semibold mt-5 transition-colors"
+                    style={{ color: i % 2 === 1 ? '#ff6b6b' : '#C41E3A' }}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold mt-5 transition-colors hover:opacity-80"
                   >
                     Full Details →
                   </Link>
